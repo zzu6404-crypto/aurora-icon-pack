@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aurora Icon Pack</string>
+    <string name="alias_dark">Aurora · Dark</string>
+    <string name="alias_light">Aurora · Light</string>
+    <string name="alias_violet">Aurora · Violet</string>
+    <string name="alias_sunset">Aurora · Sunset</string>
+</resources>

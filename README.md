@@ -6,9 +6,13 @@ A free, open-source icon pack for Android. No paywall, no account, no ads, no in
 
 ## Download
 
-Download `Aurora-Icon-Pack-1.0.0.apk` from the release page and install it on your phone.
+- **GitHub Releases:** [Aurora-Icon-Pack-1.0.0.apk](https://github.com/zzu6404-crypto/aurora-icon-pack/releases/download/v1.0.0/Aurora-Icon-Pack-1.0.0.apk)
+- **Download page:** [aurora-icon-pack-x0jftn.freebuff.site](https://aurora-icon-pack-x0jftn.freebuff.site)
+- **Source archive:** [aurora-source.zip](https://aurora-icon-pack-x0jftn.freebuff.site/aurora-source.zip)
 
-> The APK is signed with a self-made key. Android may show a "from unknown source" warning, because the app is not from Google Play.
+SHA-256 of the APK: `e5ad4c1d075b65458353ee181829bccc4e2ee5946695192527f19a28e60e9077`
+
+The APK is signed with a self-made key. Android may show a "from unknown source" warning, because the app is not from Google Play.
 
 ## What is inside
 
@@ -32,6 +36,10 @@ Download `Aurora-Icon-Pack-1.0.0.apk` from the release page and install it on yo
 Needs JDK 17 and Android SDK build-tools 34 plus platform 34 (`ANDROID_HOME` set).
 
 Icons are generated with `tools/make_icons.py` and `tools/make_launcher_icons.py` (Python 3 + Pillow).
+
+## Release workflow
+
+`.github/workflows/publish-release.yml` downloads the built APK from the download page, checks its SHA-256, attaches it to release `v1.0.0` and commits the source files to `main`.
 
 ## License
 
