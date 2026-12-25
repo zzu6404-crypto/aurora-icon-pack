@@ -1,0 +1,55 @@
+name: Publish release asset and source
+
+# Downloads the built APK and the source archive from the public download page
+# (the download page is hosted on Freebuff Sites), checks the APK checksum,
+# attaches the APK to release v1.0.0 and commits the source files to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  SITE: https://aurora-icon-pack-x0jftn.freebuff.site
+  APK: Aurora-Icon-Pack-1.0.0.apk
+  APK_SHA256: e5ad4c1d075b65458353ee181829bccc4e2ee5946695192527f19a28e60e9077
+  TAG: v1.0.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download APK and verify checksum
+        run: |
+          curl -fsSL --retry 3 -o "/tmp/${APK}" "${SITE}/${APK}"
+          echo "${APK_SHA256}  /tmp/${APK}" | sha256sum -c -
+          ls -l "/tmp/${APK}"
+
+      - name: Attach APK to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${TAG}" "/tmp/${APK}" --repo "${GITHUB_REPOSITORY}" --clobber
+
+      - name: Download source archive
+        run: |
+          curl -fsSL --retry 3 -o /tmp/aurora-source.zip "${SITE}/aurora-source.zip"
+          rm -rf /tmp/src && mkdir -p /tmp/src
+          unzip -q /tmp/aurora-source.zip -d /tmp/src
+
+      - name: Commit source files
+        run: |
+          cp -a /tmp/src/. .
+          git config user.name "aurora-release-bot"
+          git config user.email "aurora-release-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Source already up to date."
+          else
+            git commit -m "Add app source, build script and icon generator"
+            git push
+          fi
